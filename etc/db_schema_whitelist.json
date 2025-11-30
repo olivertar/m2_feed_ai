@@ -1,0 +1,28 @@
+{
+    "orangecat_feed": {
+        "column": {
+            "feed_id": true,
+            "store_id": true,
+            "chunk_number": true,
+            "total_chunks": true,
+            "file_path": true,
+            "product_count": true,
+            "file_size": true,
+            "status": true,
+            "progress": true,
+            "current_chunk": true,
+            "error_message": true,
+            "generated_at": true,
+            "updated_at": true
+        },
+        "index": {
+            "ORANGECAT_FEED_STORE_ID_CHUNK_NUMBER": true,
+            "ORANGECAT_FEED_STATUS": true,
+            "ORANGECAT_FEED_GENERATED_AT": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "ORANGECAT_FEED_STORE_ID_STORE_STORE_ID": true
+        }
+    }
+}

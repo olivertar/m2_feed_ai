@@ -1,0 +1,97 @@
+<div class="orangecat-manual">
+    <div class="manual-header">
+        <h2>Generador de Feeds Orangecat - Manual d'Usuari</h2>
+        <p class="intro-text">Guia completa per generar i configurar feeds de productes per a integració amb IA.</p>
+    </div>
+    
+    <div class="manual-section">
+        <h3>1. Com Generar un Feed (Guia d'Usuari)</h3>
+        <p>Segueix aquests senzills passos per generar el teu feed de productes:</p>
+        
+        <div class="step-list">
+            <div class="step-item">
+                <h4 class="step-label"><span class="step-number">1</span> Accedir al Gestor de Feeds</h4>
+                <div class="step-content">
+                    <p>Navega a <strong>Orangecat > Feed > Gestionar Feeds</strong> al menú principal.</p>
+                </div>
+            </div>
+            
+            <div class="step-item">
+                <h4 class="step-label"><span class="step-number">2</span> Iniciar Generació</h4>
+                <div class="step-content">
+                    <p>Fes clic al botó <strong>Generar Feed</strong> ubicat a la cantonada superior dreta de la pàgina.</p>
+                </div>
+            </div>
+
+            <div class="step-item">
+                <h4 class="step-label"><span class="step-number">3</span> Esperar Finalització</h4>
+                <div class="step-content">
+                    <p>Apareixerà una finestra emergent mostrant el progrés. Si us plau, espera fins que el procés arribi al 100%.</p>
+                </div>
+            </div>
+
+            <div class="step-item">
+                <h4 class="step-label"><span class="step-number">4</span> Obtenir URLs del Feed</h4>
+                <div class="step-content">
+                    <p>Un cop completat, la finestra emergent mostrarà enllaços als arxius generats.</p>
+                    <ul>
+                        <li><strong>Copiar Enllaç</strong>: Fes clic a la icona "Copiar" al costat de qualsevol enllaç per copiar-lo al porta-retalls.</li>
+                        <li><strong>Arxiu Índex</strong>: Si el teu feed és gran, utilitza l'arxiu <code>index.json</code> que conté referències a tots els fragments.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="tip-box">
+            <strong>Consell: Trobar Feeds Més Tard</strong>
+            <p>Sempre pots trobar els teus feeds generats a la graella <strong>Gestionar Feeds</strong>. Cerca la columna <strong>Veure</strong> per accedir a l'arxiu directament.</p>
+        </div>
+    </div>
+
+    <div class="manual-section">
+        <h3>2. Opcions de Configuració</h3>
+        <p>Configura el comportament del mòdul a <strong>Botigues > Configuració > Orangecat > Feed</strong>.</p>
+
+        <table class="config-table">
+            <thead>
+                <tr>
+                    <th>Opció</th>
+                    <th>Descripció</th>
+                    <th>Ús Recomanat</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Habilitat</strong></td>
+                    <td>Activa o desactiva la funcionalitat de generació de feeds.</td>
+                    <td>Mantenir habilitat per permetre la generació de feeds.</td>
+                </tr>
+                <tr>
+                    <td><strong>Nom d'Arxiu</strong></td>
+                    <td>El nom base per als teus arxius de feed (ex., "productes").</td>
+                    <td>Utilitza un nom simple, en minúscules i sense espais.</td>
+                </tr>
+                <tr>
+                    <td><strong>Mida de Fragment</strong></td>
+                    <td>Nombre de productes per arxiu. Estableix a <strong>0</strong> per generar un únic arxiu.</td>
+                    <td><strong>1000-5000</strong> per a catàlegs grans per evitar timeouts. <strong>0</strong> per a catàlegs petits (<1000 productes).</td>
+                </tr>
+                <tr>
+                    <td><strong>Incloure Imatge</strong></td>
+                    <td>Afegeix la URL de la imatge principal del producte al feed.</td>
+                    <td><strong>Sí</strong> si el teu model d'IA necessita context visual.</td>
+                </tr>
+                <tr>
+                    <td><strong>Incloure FAQs</strong></td>
+                    <td>Afegeix dades de FAQs relacionades a la informació del producte.</td>
+                    <td><strong>Sí</strong> per proporcionar més context a la IA de suport al client.</td>
+                </tr>
+                <tr>
+                    <td><strong>Atributs Seleccionats</strong></td>
+                    <td>Tria quins atributs de producte incloure (ex., color, talla, marca).</td>
+                    <td>Selecciona només atributs rellevants per mantenir la mida del feed optimitzada.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>

@@ -1,0 +1,196 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright © Orangecat. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+-->
+<listing xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Ui:etc/ui_configuration.xsd">
+    <argument name="data" xsi:type="array">
+        <item name="js_config" xsi:type="array">
+            <item name="provider" xsi:type="string">feed_listing.feed_listing_data_source</item>
+        </item>
+    </argument>
+    
+    <settings>
+        <spinner>feed_columns</spinner>
+        <deps>
+            <dep>feed_listing.feed_listing_data_source</dep>
+        </deps>
+    </settings>
+
+    <!-- Custom Component for Interactive Generation -->
+    <component name="generate_feed_modal">
+        <argument name="data" xsi:type="array">
+            <item name="config" xsi:type="array">
+                <item name="component" xsi:type="string">Orangecat_Feed/js/grid/generate-feed</item>
+                <item name="initUrl" xsi:type="url" path="productfeed/feed/generateInit"/>
+                <item name="processUrl" xsi:type="url" path="productfeed/feed/generateProcess"/>
+            </item>
+        </argument>
+    </component>
+    
+    <dataSource name="feed_listing_data_source" component="Magento_Ui/js/grid/provider">
+        <settings>
+            <storageConfig>
+                <param name="indexField" xsi:type="string">feed_id</param>
+            </storageConfig>
+            <updateUrl path="mui/index/render"/>
+        </settings>
+        <aclResource>Orangecat_Feed::feed_manage</aclResource>
+        <dataProvider class="Orangecat\Feed\Ui\DataProvider\Feed\Listing\DataProvider" name="feed_listing_data_source">
+            <settings>
+                <requestFieldName>id</requestFieldName>
+                <primaryFieldName>feed_id</primaryFieldName>
+            </settings>
+        </dataProvider>
+    </dataSource>
+    
+    <listingToolbar name="listing_top">
+        <settings>
+            <sticky>true</sticky>
+        </settings>
+        <bookmark name="bookmarks"/>
+        <columnsControls name="columns_controls"/>
+        <filterSearch name="fulltext"/>
+        <filters name="listing_filters">
+            <filterSelect name="store_id" provider="${ $.parentName }">
+                <settings>
+                    <options class="Magento\Store\Ui\Component\Listing\Column\Store\Options"/>
+                    <caption translate="true">All Store Views</caption>
+                    <label translate="true">Store View</label>
+                    <dataScope>store_id</dataScope>
+                </settings>
+            </filterSelect>
+            <filterSelect name="status" provider="${ $.parentName }">
+                <settings>
+                    <options class="Orangecat\Feed\Model\Source\FeedStatus"/>
+                    <caption translate="true">All Statuses</caption>
+                    <label translate="true">Status</label>
+                    <dataScope>status</dataScope>
+                </settings>
+            </filterSelect>
+        </filters>
+        <paging name="listing_paging"/>
+        
+        <button name="generate_feed_button" component="Magento_Ui/js/form/components/button">
+            <argument name="data" xsi:type="array">
+                <item name="config" xsi:type="array">
+                    <item name="buttonClasses" xsi:type="string">primary</item>
+                    <item name="displayArea" xsi:type="string">dataGridActions</item>
+                    <item name="actions" xsi:type="array">
+                        <item name="0" xsi:type="array">
+                            <item name="targetName" xsi:type="string">feed_listing.feed_listing.generate_feed_modal</item>
+                            <item name="actionName" xsi:type="string">openModal</item>
+                        </item>
+                    </item>
+                </item>
+            </argument>
+            <settings>
+                <displayAsLink>false</displayAsLink>
+                <title translate="true">Generate Feed</title>
+            </settings>
+        </button>
+    </listingToolbar>
+    
+    <columns name="feed_columns">
+        <selectionsColumn name="ids">
+            <settings>
+                <indexField>feed_id</indexField>
+            </settings>
+        </selectionsColumn>
+        
+        <column name="feed_id">
+            <settings>
+                <filter>textRange</filter>
+                <label translate="true">ID</label>
+            </settings>
+        </column>
+        
+        <column name="store_id" class="Magento\Store\Ui\Component\Listing\Column\Store">
+            <settings>
+                <label translate="true">Store View</label>
+                <bodyTmpl>ui/grid/cells/html</bodyTmpl>
+                <sortable>false</sortable>
+            </settings>
+        </column>
+        
+        <column name="status">
+            <settings>
+                <filter>select</filter>
+                <options class="Orangecat\Feed\Model\Source\FeedStatus"/>
+                <label translate="true">Status</label>
+                <dataType>select</dataType>
+            </settings>
+        </column>
+        
+        <column name="progress">
+            <settings>
+                <filter>textRange</filter>
+                <label translate="true">Progress</label>
+                <dataType>text</dataType>
+            </settings>
+        </column>
+        
+        <column name="current_chunk">
+            <settings>
+                <filter>textRange</filter>
+                <label translate="true">Current Chunk</label>
+            </settings>
+        </column>
+        
+        <column name="total_chunks">
+            <settings>
+                <filter>textRange</filter>
+                <label translate="true">Total Chunks</label>
+            </settings>
+        </column>
+        
+        <column name="product_count">
+            <settings>
+                <filter>textRange</filter>
+                <label translate="true">Products</label>
+            </settings>
+        </column>
+        
+        <column name="file_size">
+            <settings>
+                <filter>textRange</filter>
+                <label translate="true">File Size (bytes)</label>
+            </settings>
+        </column>
+        
+        <column name="generated_at" class="Magento\Ui\Component\Listing\Columns\Date" component="Magento_Ui/js/grid/columns/date">
+            <settings>
+                <filter>dateRange</filter>
+                <dataType>date</dataType>
+                <label translate="true">Generated At</label>
+                <sorting>desc</sorting>
+            </settings>
+        </column>
+        
+        <column name="file_path">
+            <settings>
+                <filter>text</filter>
+                <label translate="true">File Path</label>
+                <visible>false</visible>
+            </settings>
+        </column>
+        
+        <column name="error_message">
+            <settings>
+                <filter>text</filter>
+                <label translate="true">Error Message</label>
+                <visible>false</visible>
+            </settings>
+        </column>
+        <column name="view_url" class="Orangecat\Feed\Ui\Component\Listing\Column\ViewAction">
+            <settings>
+                <label translate="true">View</label>
+                <bodyTmpl>ui/grid/cells/html</bodyTmpl>
+                <sortable>false</sortable>
+            </settings>
+        </column>
+    </columns>
+</listing>

@@ -1,0 +1,97 @@
+<div class="orangecat-manual">
+    <div class="manual-header">
+        <h2>Generador de Feeds Orangecat - Manual de Usuario</h2>
+        <p class="intro-text">Guía completa para generar y configurar feeds de productos para integración con IA.</p>
+    </div>
+    
+    <div class="manual-section">
+        <h3>1. Cómo Generar un Feed (Guía de Usuario)</h3>
+        <p>Sigue estos sencillos pasos para generar tu feed de productos:</p>
+        
+        <div class="step-list">
+            <div class="step-item">
+                <h4 class="step-label"><span class="step-number">1</span> Acceder al Gestor de Feeds</h4>
+                <div class="step-content">
+                    <p>Navega a <strong>Orangecat > Feed > Gestionar Feeds</strong> en el menú principal.</p>
+                </div>
+            </div>
+            
+            <div class="step-item">
+                <h4 class="step-label"><span class="step-number">2</span> Iniciar Generación</h4>
+                <div class="step-content">
+                    <p>Haz clic en el botón <strong>Generar Feed</strong> ubicado en la esquina superior derecha de la página.</p>
+                </div>
+            </div>
+
+            <div class="step-item">
+                <h4 class="step-label"><span class="step-number">3</span> Esperar Finalización</h4>
+                <div class="step-content">
+                    <p>Aparecerá una ventana emergente mostrando el progreso. Por favor, espera hasta que el proceso alcance el 100%.</p>
+                </div>
+            </div>
+
+            <div class="step-item">
+                <h4 class="step-label"><span class="step-number">4</span> Obtener URLs del Feed</h4>
+                <div class="step-content">
+                    <p>Una vez completado, la ventana emergente mostrará enlaces a los archivos generados.</p>
+                    <ul>
+                        <li><strong>Copiar Enlace</strong>: Haz clic en el icono "Copiar" junto a cualquier enlace para copiarlo al portapapeles.</li>
+                        <li><strong>Archivo Índice</strong>: Si tu feed es grande, utiliza el archivo <code>index.json</code> que contiene referencias a todos los fragmentos.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="tip-box">
+            <strong>Consejo: Encontrar Feeds Más Tarde</strong>
+            <p>Siempre puedes encontrar tus feeds generados en la cuadrícula <strong>Gestionar Feeds</strong>. Busca la columna <strong>Ver</strong> para acceder al archivo directamente.</p>
+        </div>
+    </div>
+
+    <div class="manual-section">
+        <h3>2. Opciones de Configuración</h3>
+        <p>Configura el comportamiento del módulo en <strong>Tiendas > Configuración > Orangecat > Feed</strong>.</p>
+
+        <table class="config-table">
+            <thead>
+                <tr>
+                    <th>Opción</th>
+                    <th>Descripción</th>
+                    <th>Uso Recomendado</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Habilitado</strong></td>
+                    <td>Activa o desactiva la funcionalidad de generación de feeds.</td>
+                    <td>Mantener habilitado para permitir la generación de feeds.</td>
+                </tr>
+                <tr>
+                    <td><strong>Nombre de Archivo</strong></td>
+                    <td>El nombre base para tus archivos de feed (ej., "productos").</td>
+                    <td>Usa un nombre simple, en minúsculas y sin espacios.</td>
+                </tr>
+                <tr>
+                    <td><strong>Tamaño de Fragmento</strong></td>
+                    <td>Número de productos por archivo. Establece en <strong>0</strong> para generar un único archivo.</td>
+                    <td><strong>1000-5000</strong> para catálogos grandes para evitar timeouts. <strong>0</strong> para catálogos pequeños (<1000 productos).</td>
+                </tr>
+                <tr>
+                    <td><strong>Incluir Imagen</strong></td>
+                    <td>Añade la URL de la imagen principal del producto al feed.</td>
+                    <td><strong>Sí</strong> si tu modelo de IA necesita contexto visual.</td>
+                </tr>
+                <tr>
+                    <td><strong>Incluir FAQs</strong></td>
+                    <td>Añade datos de FAQs relacionadas a la información del producto.</td>
+                    <td><strong>Sí</strong> para proporcionar más contexto a la IA de soporte al cliente.</td>
+                </tr>
+                <tr>
+                    <td><strong>Atributos Seleccionados</strong></td>
+                    <td>Elige qué atributos de producto incluir (ej., color, talla, marca).</td>
+                    <td>Selecciona solo atributos relevantes para mantener el tamaño del feed optimizado.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>

@@ -1,0 +1,101 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright © Orangecat. All rights reserved.
+ * See LICENSE.txt for license details.
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system.xsd">
+    <system>
+        <section id="orangecat_feed" translate="label" type="text" sortOrder="701" showInDefault="1" showInWebsite="1"
+                 showInStore="1">
+            <class>separator-top</class>
+            <label>Product Feed for AI</label>
+            <tab>orangecat</tab>
+            <resource>Orangecat_Feed::config_feed</resource>
+            
+            <group id="general" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="1"
+                   showInStore="1">
+                <label>General Settings</label>
+
+                <field id="manual_link" translate="label" sortOrder="0" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>User Manual</label>
+                    <frontend_model>Orangecat\Feed\Block\Adminhtml\System\Config\ManualLink</frontend_model>
+                </field>
+                
+                <field id="enabled" translate="label comment" type="select" sortOrder="10" showInDefault="1"
+                       showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Enable Feed Generation</label>
+                    <comment>Enable automatic feed generation via cron</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                
+                <field id="cron_schedule" translate="label comment" type="text" sortOrder="20" showInDefault="1"
+                       showInWebsite="0" showInStore="0" canRestore="1">
+                    <label>Cron Schedule</label>
+                    <comment><![CDATA[Format: * * * * * (minute hour day month weekday). Default: 0 2 * * * (daily at 2 AM). See <a href="https://crontab.guru" target="_blank">crontab.guru</a>]]></comment>
+                    <validate>validate-cron-expression</validate>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+                
+                <field id="feed_filename" translate="label comment" type="text" sortOrder="30" showInDefault="1"
+                       showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Feed Filename</label>
+                    <comment>Custom name for feed files (without extension). Default: products</comment>
+                    <validate>validate-alphanum-with-spaces</validate>
+                </field>
+                
+                <field id="chunk_size" translate="label comment" type="select" sortOrder="40" showInDefault="1"
+                       showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Products Per Chunk</label>
+                    <comment>Number of products per feed file. 0 = no chunking (single file). Default: 500</comment>
+                    <source_model>Orangecat\Feed\Model\Source\ChunkSize</source_model>
+                </field>
+                
+                <field id="product_attributes" translate="label comment" type="multiselect" sortOrder="50" showInDefault="1"
+                       showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Product Attributes</label>
+                    <comment>Select additional attributes to include in feed (SKU, name, price always included)</comment>
+                    <source_model>Orangecat\Feed\Model\Source\ProductAttributes</source_model>
+                    <can_be_empty>1</can_be_empty>
+                </field>
+                
+                <field id="include_image" translate="label comment" type="select" sortOrder="60" showInDefault="1"
+                       showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Include Product Image</label>
+                    <comment>Include main product image URL in feed</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                
+                <field id="include_faqs" translate="label comment" type="select" sortOrder="70" showInDefault="1"
+                       showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Include FAQs</label>
+                    <comment>Include product FAQs in feed (requires Orangecat_Faqs module)</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                
+                <field id="output_format" translate="label comment" type="select" sortOrder="80" showInDefault="1"
+                       showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Output Format</label>
+                    <comment>JSON (standard)</comment>
+                    <source_model>Orangecat\Feed\Model\Source\OutputFormat</source_model>
+                </field>
+            </group>
+            
+            <group id="cleanup" translate="label" type="text" sortOrder="20" showInDefault="1" showInWebsite="0"
+                   showInStore="0">
+                <label>Log Cleanup</label>
+                
+                <field id="retention_days" translate="label comment" type="text" sortOrder="10" showInDefault="1"
+                       showInWebsite="0" showInStore="0" canRestore="1">
+                    <label>Log Retention (Days)</label>
+                    <comment>Keep feed generation logs for this many days. 0 = keep forever. Default: 30</comment>
+                    <validate>validate-digits</validate>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

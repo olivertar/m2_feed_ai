@@ -1,0 +1,97 @@
+<div class="orangecat-manual">
+    <div class="manual-header">
+        <h2>Orangecat Feed Generator - User Manual</h2>
+        <p class="intro-text">Complete guide to generating and configuring product feeds for AI integration.</p>
+    </div>
+    
+    <div class="manual-section">
+        <h3>1. How to Generate a Feed (User Guide)</h3>
+        <p>Follow these simple steps to generate your product feed:</p>
+        
+        <div class="step-list">
+            <div class="step-item">
+                <h4 class="step-label"><span class="step-number">1</span> Access the Feed Manager</h4>
+                <div class="step-content">
+                    <p>Navigate to <strong>Orangecat > Feed > Manage Feeds</strong> in the main menu.</p>
+                </div>
+            </div>
+            
+            <div class="step-item">
+                <h4 class="step-label"><span class="step-number">2</span> Start Generation</h4>
+                <div class="step-content">
+                    <p>Click the <strong>Generate Feed</strong> button located in the top-right corner of the page.</p>
+                </div>
+            </div>
+
+            <div class="step-item">
+                <h4 class="step-label"><span class="step-number">3</span> Wait for Completion</h4>
+                <div class="step-content">
+                    <p>A popup window will appear showing the progress. Please wait until the process reaches 100%.</p>
+                </div>
+            </div>
+
+            <div class="step-item">
+                <h4 class="step-label"><span class="step-number">4</span> Get Feed URLs</h4>
+                <div class="step-content">
+                    <p>Once completed, the popup will display links to the generated files.</p>
+                    <ul>
+                        <li><strong>Copy Link</strong>: Click the "Copy" icon next to any link to copy it to your clipboard.</li>
+                        <li><strong>Index File</strong>: If your feed is large, use the <code>index.json</code> file which contains references to all chunks.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="tip-box">
+            <strong>Tip: Finding Feeds Later</strong>
+            <p>You can always find your generated feeds in the <strong>Manage Feeds</strong> grid. Look for the <strong>View</strong> column to access the file directly.</p>
+        </div>
+    </div>
+
+    <div class="manual-section">
+        <h3>2. Configuration Options</h3>
+        <p>Configure the module behavior in <strong>Stores > Configuration > Orangecat > Feed</strong>.</p>
+
+        <table class="config-table">
+            <thead>
+                <tr>
+                    <th>Option</th>
+                    <th>Description</th>
+                    <th>Recommended Usage</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Enabled</strong></td>
+                    <td>Turns the feed generation functionality on or off.</td>
+                    <td>Keep enabled to allow feed generation.</td>
+                </tr>
+                <tr>
+                    <td><strong>Filename</strong></td>
+                    <td>The base name for your feed files (e.g., "products").</td>
+                    <td>Use a simple, lowercase name without spaces.</td>
+                </tr>
+                <tr>
+                    <td><strong>Chunk Size</strong></td>
+                    <td>Number of products per file. Set to <strong>0</strong> to generate a single file.</td>
+                    <td><strong>1000-5000</strong> for large catalogs to avoid timeouts. <strong>0</strong> for small catalogs (<1000 products).</td>
+                </tr>
+                <tr>
+                    <td><strong>Include Image</strong></td>
+                    <td>Adds the main product image URL to the feed.</td>
+                    <td><strong>Yes</strong> if your AI model needs visual context.</td>
+                </tr>
+                <tr>
+                    <td><strong>Include FAQs</strong></td>
+                    <td>Adds related FAQ data to the product information.</td>
+                    <td><strong>Yes</strong> to provide more context for customer support AI.</td>
+                </tr>
+                <tr>
+                    <td><strong>Selected Attributes</strong></td>
+                    <td>Choose which product attributes to include (e.g., color, size, brand).</td>
+                    <td>Select only relevant attributes to keep the feed size optimized.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>

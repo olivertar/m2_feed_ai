@@ -1,0 +1,75 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright © Orangecat. All rights reserved.
+ * See LICENSE.txt for license details.
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <menu>
+
+        <add id="Orangecat_Feed::feeds"
+             title="Product Feeds for AI"
+             module="Orangecat_Feed"
+             sortOrder="110"
+             resource="Orangecat_Feed::feed_root"
+             parent="Magento_Backend::marketing"/>
+
+        <add id="Orangecat_Feed::feed_manage"
+             title="Manage Feeds"
+             module="Orangecat_Feed"
+             sortOrder="20"
+             action="productfeed/feed/index"
+             resource="Orangecat_Feed::feed_manage"
+             parent="Orangecat_Feed::feeds"/>
+             
+        <add id="Orangecat_Feed::config_menu"
+             title="Configuration"
+             module="Orangecat_Feed"
+             sortOrder="1000"
+             action="adminhtml/system_config/edit/section/orangecat_feed"
+             resource="Orangecat_Feed::config_menu"
+             parent="Orangecat_Feed::feeds"/>
+
+        <add id="Orangecat_Feed::manual"
+             title="User Manual"
+             module="Orangecat_Feed"
+             sortOrder="1001"
+             action="productfeed/manual/index"
+             resource="Orangecat_Feed::manual"
+             parent="Orangecat_Feed::feeds"/>
+
+
+        <add id="Orangecat_Feed::feed_root"
+             title="Products Feeds for AI"
+             module="Orangecat_Feed"
+             sortOrder="100"
+             resource="Orangecat_Feed::feed_root"
+             parent="Orangecat_Core::menu"/>
+             
+        <add id="Orangecat_Feed::feed_manage_core"
+             title="Manage Feeds"
+             module="Orangecat_Feed"
+             sortOrder="20"
+             action="productfeed/feed/index"
+             resource="Orangecat_Feed::feed_manage"
+             parent="Orangecat_Feed::feed_root"/>
+             
+        <add id="Orangecat_Feed::config_menu_core"
+             title="Configuration"
+             module="Orangecat_Feed"
+             sortOrder="1000"
+             action="adminhtml/system_config/edit/section/orangecat_feed"
+             resource="Orangecat_Feed::config_menu"
+             parent="Orangecat_Feed::feed_root"/>
+
+        <add id="Orangecat_Feed::manual_core"
+             title="User Manual"
+             module="Orangecat_Feed"
+             sortOrder="1001"
+             action="productfeed/manual/index"
+             resource="Orangecat_Feed::manual"
+             parent="Orangecat_Feed::feed_root"/>
+    </menu>
+</config>

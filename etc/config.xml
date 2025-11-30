@@ -1,0 +1,26 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright © Orangecat. All rights reserved.
+ * See LICENSE.txt for license details.
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <orangecat_feed>
+            <general>
+                <enabled>1</enabled>
+                <cron_schedule>0 2 * * *</cron_schedule>
+                <feed_filename>products</feed_filename>
+                <chunk_size>500</chunk_size>
+                <product_attributes>name,sku,price,short_description,image,url_key,visibility,status</product_attributes>
+                <include_image>1</include_image>
+                <include_faqs>1</include_faqs>
+                <output_format>json</output_format>
+            </general>
+            <cleanup>
+                <retention_days>30</retention_days>
+            </cleanup>
+        </orangecat_feed>
+    </default>
+</config>
